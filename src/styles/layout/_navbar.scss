@@ -21,6 +21,10 @@ Navbar
   .navbar-burger {
     width: 5rem;
     height: 5rem;
+  
+    span {
+      background-color: transparent;
+    }
   }
 
   //Brand

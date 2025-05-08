@@ -6,30 +6,27 @@ const title = 'Home'
 ---
 
 <Layout title={title}>
-  <section class="hero is-fullheight is-grey">
+  <section class="hero is-fullheight">
     <Navbar />
 
     <NavbarClone />
 
     <div class="hero-body">
-      <div class="container">
+      <div class="container has-text-centered">
         <div class="columns is-vcentered">
-          <div class="column is-5 landing-caption">
-            <h1 class="title is-1 is-bold is-spaced">Manage and deploy your apps seamlessly.</h1>
-            <h2 class="subtitle is-5 is-muted">Lorem ipsum sit dolor amet is a dummy text used by typography industry</h2>
+          <div class="column is-12 landing-caption">
+            <h1 class="title is-1 is-bold is-spaced"> Secure Data Sharing, Simplified.</h1>
+            <h2 class="subtitle is-5 is-muted">Simplify how your business shares critical information.<br/>Share, request, and manage sensitive data - securely and effortlessly.</h2>
             <div>
-              <a class="button cta primary-btn raised mr-2"> Get Started </a>
-              <a class="button cta"> Discover</a>
+              <a class="button cta primary-btn raised mr-2" href="https://app.securewing.io/signup"> Get Started for free</a>
+              <a class="button cta" href="#how-it-works"> Learn more</a>
             </div>
-          </div>
-          <div class="column is-7">
-            <img src="/img/illustrations/worker.svg" class="hero-image" alt="Description" />
           </div>
         </div>
       </div>
     </div>
 
-    <div class="hero-foot mb-20">
+    <!-- <div class="hero-foot mb-20">
       <div class="container">
         <div class="tabs is-centered">
           <ul>
@@ -51,10 +48,123 @@ const title = 'Home'
           </ul>
         </div>
       </div>
+    </div> -->
+  </section>
+
+  <section class="section has-background-light" id="how-it-works">
+    <div class="container">
+      <h2 class="title is-2 has-text-centered mb-6">How It Works</h2>
+  
+      <div class="columns is-multiline is-variable is-6">
+        
+        <!-- Step 1 -->
+        <div class="column is-6">
+          <div class="box p-6 is-shadowless has-background-white has-radius">
+            <div class="media">
+              <div class="media-left">
+                <iconify-icon icon="mdi:folder-lock" width="42" height="42" class="has-text-primary"></iconify-icon>
+              </div>
+              <div class="media-content">
+                <h3 class="title is-5 mb-2">1. Create a Locker</h3>
+                <p>
+                  Upload files or enter sensitive text. Add recipients' emails and phone numbers. Optionally configure expiration, geo-restrictions, and other settings.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Step 2 -->
+        <div class="column is-6">
+          <div class="box p-6 is-shadowless has-background-white has-radius">
+            <div class="media">
+              <div class="media-left">
+                <iconify-icon icon="material-symbols:enhanced-encryption" width="42" height="42" class="has-text-info"></iconify-icon>
+              </div>
+              <div class="media-content">
+                <h3 class="title is-5 mb-2">2. Client-Side Encryption</h3>
+                <p>
+                  Your content is encrypted directly in the browser using a key derived from a <strong>Client Key</strong> and a <strong>Server Key</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Step 3 -->
+        <div class="column is-6">
+          <div class="box p-6 is-shadowless has-background-white has-radius">
+            <div class="media">
+              <div class="media-left">
+                <iconify-icon icon="mdi:link-variant-plus" width="42" height="42" class="has-text-success"></iconify-icon>
+              </div>
+              <div class="media-content">
+                <h3 class="title is-5 mb-2">3. Share the Secure Link</h3>
+                <p>
+                  A link is generated with the Client Key embedded in the URL fragment (<code>#</code>). It’s never transmitted to the server.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Step 4 -->
+        <div class="column is-6">
+          <div class="box p-6 is-shadowless has-background-white has-radius">
+            <div class="media">
+              <div class="media-left">
+                <iconify-icon icon="mdi:account-check" width="42" height="42" class="has-text-warning"></iconify-icon>
+              </div>
+              <div class="media-content">
+                <h3 class="title is-5 mb-2">4. Recipient Verification</h3>
+                <p>
+                  Recipients verify their identity via email/phone. After validation, the server provides its part of the key to enable full decryption.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Step 5 -->
+        <div class="column is-12">
+          <div class="box p-6 is-shadowless has-background-white has-radius">
+            <div class="media">
+              <div class="media-left">
+                <iconify-icon icon="mdi:shield-lock-outline" width="42" height="42" class="has-text-danger"></iconify-icon>
+              </div>
+              <div class="media-content">
+                <h3 class="title is-5 mb-2">5. End-to-End Zero Knowledge</h3>
+                <p>
+                  The full decryption key is never known to the server. Only the intended recipient and your organization can unlock the content — ensuring true zero-knowledge security.
+                </p>
+              </div>
+            </div>
+            <div class="notification is-info is-light mt-20">
+              <div class="media">
+                <div class="media-left">
+                  <span class="is-flex is-align-items-center" style="height: 100%;">
+                    <a href="https://github.com/SecureWing/frontend" target="_blank" rel="noopener noreferrer"><iconify-icon icon="fa6-brands:github" width="42" height="42"></iconify-icon></a>
+                  </span>
+                </div>
+                <div class="media-content is-flex is-align-items-center mt-3">
+                  <p>
+                    SecureWing's end-to-end zero-knowledge implementation is publicly auditable thanks to its <a href="https://github.com/SecureWing/frontend" target="_blank" rel="noopener noreferrer">open-source frontend codebase</a>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="has-text-right">
+            <a href="/technical-details"> Technical Details <iconify-icon inline icon="fa-solid:chevron-right" width="15" height="15"></iconify-icon></a>
+          </div>
+        </div>
+  
+      </div>
     </div>
   </section>
 
-  <section class="section is-medium">
+
+  <!-- <section class="section is-medium">
     <div class="container">
       <div class="title-wrapper has-text-centered">
         <h2 class="title is-2">Great Power Comes</h2>
@@ -115,25 +225,31 @@ const title = 'Home'
         </div>
       </div>
     </div>
-  </section>
+  </section> -->
 
   <section class="section is-medium section-feature-grey">
     <div class="container">
-      <div class="title-wrapper has-text-centered">
+      <!-- <div class="title-wrapper has-text-centered">
         <h2 class="title is-2">Awesome Features</h2>
         <h3 class="subtitle is-5 is-muted">To make you super happy</h3>
         <div class="divider is-centered"></div>
-      </div>
+      </div> -->
 
-      <div class="columns is-vcentered side-feature mt-60">
+      <div class="columns is-vcentered side-feature">
         <div class="column is-4 is-offset-2">
-          <h3 class="title is-3 mb-10 is-title-reveal">Connect with people</h3>
+          <h3 class="title is-3 mb-10 is-title-reveal">Modern Security, Minimal Effort</h3>
           <p class="subtitle is-5 is-muted">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cum audissem Antiochum, Brute, ut solebam, cum M. Quae diligentissime contra Aristonem dicuntur a Chryippo.
+            SecureWing empowers your team to share files and confidential information with external partners - without compromising privacy or control.
           </p>
         </div>
         <div class="column is-5">
-          <img src="/img/illustrations/features/feature-1.png" alt="" />
+          <!-- <img src="/img/illustrations/features/feature-1.png" alt="" /> -->
+           <ul>
+            <li><iconify-icon inline class="iconify has-text-success" icon="fa-solid:check-circle"></iconify-icon> Open source frontend</li>
+            <li><iconify-icon inline class="iconify has-text-success" icon="fa-solid:check-circle"></iconify-icon> Zero-knowledge end-to-end encryption following industry standards</li>
+            <li><iconify-icon inline class="iconify has-text-success" icon="fa-solid:check-circle"></iconify-icon> No app required</li>
+            <li><iconify-icon inline class="iconify has-text-success" icon="fa-solid:check-circle"></iconify-icon> Bring your own cloud and on-premise support</li>
+          </ul>
         </div>
       </div>
 
@@ -142,16 +258,17 @@ const title = 'Home'
           <img src="/img/illustrations/features/feature-2.png" alt="" />
         </div>
         <div class="column is-4 is-offset-1">
-          <h3 class="title is-3 mb-10 is-title-reveal">Collaborate easily</h3>
+          <h3 class="title is-3 mb-10 is-title-reveal">Built for Business</h3>
           <p class="subtitle is-5 is-muted">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cum audissem Antiochum, Brute, ut solebam, cum M. Quae diligentissime contra Aristonem dicuntur a Chryippo.
+            For Legal, Finance, HR, and Compliance Teams
+            Whether you're sending contracts, tax documents, or sensitive credentials, SecureWing keeps your communication safe and compliant.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section-feature-grey is-medium">
+  <!-- <section class="section section-feature-grey is-medium">
     <div class="container">
       <div class="columns is-vcentered app-side">
         <div class="column is-4 is-offset-1">
@@ -167,132 +284,9 @@ const title = 'Home'
         </div>
       </div>
     </div>
-  </section>
+  </section> -->
 
-  <section class="section is-medium">
-    <div class="container">
-      <div class="title-wrapper has-text-centered">
-        <h2 class="title is-2">Wait, there's more</h2>
-        <h3 class="subtitle is-5 is-muted">To make you super happy</h3>
-        <div class="divider is-centered"></div>
-      </div>
-
-      <div class="content-wrapper">
-        <div class="columns is-multiline icon-list">
-          <div class="column is-3">
-            <div class="feature-icon has-text-centered">
-              <div class="icon-wrap is-icon-reveal">
-                <iconify-icon class="iconify" icon="fa6-brands:github"></iconify-icon>
-              </div>
-              <h4>Github</h4>
-              <p>Some feature text</p>
-            </div>
-          </div>
-          <div class="column is-3">
-            <div class="feature-icon has-text-centered">
-              <div class="icon-wrap is-icon-reveal">
-                <iconify-icon class="iconify" icon="fa6-brands:bitbucket"></iconify-icon>
-              </div>
-              <h4>Bitbucket</h4>
-              <p>Some feature text</p>
-            </div>
-          </div>
-          <div class="column is-3">
-            <div class="feature-icon has-text-centered">
-              <div class="icon-wrap is-icon-reveal">
-                <iconify-icon class="iconify" icon="fa6-brands:slack"></iconify-icon>
-              </div>
-              <h4>Slack</h4>
-              <p>Some feature text</p>
-            </div>
-          </div>
-          <div class="column is-3">
-            <div class="feature-icon has-text-centered">
-              <div class="icon-wrap is-icon-reveal">
-                <iconify-icon class="iconify" icon="fa6-brands:npm"></iconify-icon>
-              </div>
-              <h4>Npm</h4>
-              <p>Some feature text</p>
-            </div>
-          </div>
-          <div class="column is-3">
-            <div class="feature-icon has-text-centered">
-              <div class="icon-wrap is-icon-reveal">
-                <iconify-icon class="iconify" icon="fluent:javascript-16-regular"></iconify-icon>
-              </div>
-              <h4>Javascript</h4>
-              <p>Some feature text</p>
-            </div>
-          </div>
-          <div class="column is-3">
-            <div class="feature-icon has-text-centered">
-              <div class="icon-wrap is-icon-reveal">
-                <iconify-icon class="iconify" icon="fontisto:nodejs"></iconify-icon>
-              </div>
-              <h4>Nodejs</h4>
-              <p>Some feature text</p>
-            </div>
-          </div>
-          <div class="column is-3">
-            <div class="feature-icon has-text-centered">
-              <div class="icon-wrap is-icon-reveal">
-                <iconify-icon class="iconify" icon="ph:angular-logo"></iconify-icon>
-              </div>
-              <h4>Angular</h4>
-              <p>Some feature text</p>
-            </div>
-          </div>
-          <div class="column is-3">
-            <div class="feature-icon has-text-centered">
-              <div class="icon-wrap is-icon-reveal">
-                <iconify-icon class="iconify" icon="bi:google"></iconify-icon>
-              </div>
-              <h4>Google</h4>
-              <p>Some feature text</p>
-            </div>
-          </div>
-          <div class="column is-3">
-            <div class="feature-icon has-text-centered">
-              <div class="icon-wrap is-icon-reveal">
-                <iconify-icon class="iconify" icon="carbon:logo-python"></iconify-icon>
-              </div>
-              <h4>Python</h4>
-              <p>Some feature text</p>
-            </div>
-          </div>
-          <div class="column is-3">
-            <div class="feature-icon has-text-centered">
-              <div class="icon-wrap is-icon-reveal">
-                <iconify-icon class="iconify" icon="bi:wordpress"></iconify-icon>
-              </div>
-              <h4>WordPress</h4>
-              <p>Some feature text</p>
-            </div>
-          </div>
-          <div class="column is-3">
-            <div class="feature-icon has-text-centered">
-              <div class="icon-wrap is-icon-reveal">
-                <iconify-icon class="iconify" icon="icon-park-solid:android"></iconify-icon>
-              </div>
-              <h4>Android</h4>
-              <p>Some feature text</p>
-            </div>
-          </div>
-          <div class="column is-3">
-            <div class="feature-icon has-text-centered">
-              <div class="icon-wrap is-icon-reveal">
-                <iconify-icon class="iconify" icon="uiw:apple"></iconify-icon>
-              </div>
-              <h4>Apple</h4>
-              <p>Some feature text</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section is-medium has-background-image" data-background="https://source.unsplash.com/g30P1zcOzXo/1600x900" data-color="#4FC1EA" data-color-opacity=".6">
+  <!-- <section class="section is-medium has-background-image" data-background="https://source.unsplash.com/g30P1zcOzXo/1600x900" data-color="#4FC1EA" data-color-opacity=".6">
     <div class="overlay"></div>
     <div class="container">
       <div class="title-wrapper has-text-centered">
@@ -347,42 +341,100 @@ const title = 'Home'
         </div>
       </div>
     </div>
-  </section>
+  </section> -->
 
-  <section class="section is-medium">
+
+  <section class="section is-medium" id="pricing">
     <div class="container">
       <div class="title-wrapper has-text-centered">
-        <h2 class="title is-2">Get Started</h2>
-        <h3 class="subtitle is-5 is-muted">Choose one of our plans</h3>
+        <h2 class="title is-2">Pricing</h2>
         <div class="divider is-centered"></div>
       </div>
-
-      <div class="pricing-wrap">
-        <div class="feature-card is-pricing has-text-centered">
-          <h3 class="plan-name">Starter</h3>
-          <img src="/img/illustrations/pricing/1.svg" alt="" />
-          <div class="price">0</div>
-          <p>Sign up, get some awesome features and get started now</p>
-          <a class="button is-fullwidth is-bold">Get Started</a>
-        </div>
-        <div class="feature-card is-pricing has-text-centered">
-          <h3 class="plan-name">Pro</h3>
-          <img src="/img/illustrations/pricing/2.svg" alt="" />
-          <div class="price">15</div>
-          <p>Sign up, get some awesome features and get started now</p>
-          <a class="button is-fullwidth primary-btn raised is-bold">Get Started</a>
-        </div>
-        <div class="feature-card is-pricing has-text-centered">
-          <h3 class="plan-name">Business</h3>
-          <img src="/img/illustrations/pricing/3.svg" alt="" />
-          <div class="price">30</div>
-          <p>Sign up, get some awesome features and get started now</p>
-          <a class="button is-fullwidth is-bold">Get Started</a>
+      <div class="pricing-section py-6">
+        <div class="columns is-centered">
+          <div class="column is-4">
+            <div class="card has-text-centered p-6">
+              <div class="pricing-header pb-4">
+                <h3 class="title is-4 mb-2">Essentials</h3>
+                <div class="price-wrapper">
+                  <span class="price is-size-3">$0</span>
+                  <span class="period">/month</span>
+                </div>
+                <p class="subtitle is-6 has-text-grey">Perfect for small teams</p>
+              </div>
+              <div class="pricing-content">
+                <ul class="feature-list">
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>3 users</li>
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>Send or request files</li>
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>1GB storage</li>
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>No credit card required</li>
+                  <li class="invisible-feature">&nbsp;</li>
+                  <li class="invisible-feature">&nbsp;</li>
+                  <li class="invisible-feature">&nbsp;</li>
+                </ul>
+              </div>
+              <div class="pricing-footer mt-5">
+                <a href="https://app.securewing.io/signup" class="button is-success is-fullwidth">Get Started</a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="column is-4">
+            <div class="card has-text-centered p-6">
+              <div class="pricing-header pb-4">
+                <h3 class="title is-4 mb-2">Business</h3>
+                <div class="price-wrapper">
+                  <span class="price is-size-3">Custom</span>
+                </div>
+                <p class="subtitle is-6 has-text-grey">Ideal for growing businesses</p>
+              </div>
+              <div class="pricing-content">
+                <ul class="feature-list">
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>50 user seats</li>
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>50GB storage</li>
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>2FA SMS verification</li>
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>BYOC storage support</li>
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>Advanced audit logs</li>
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>SAML single sign-on</li>
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>Priority support</li>
+                </ul>
+              </div>
+              <div class="pricing-footer mt-5">
+                <a href="mailto:info@securewing.io" class="button is-success is-fullwidth">Contact Sales</a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="column is-4">
+            <div class="card has-text-centered p-6">
+              <div class="pricing-header pb-4">
+                <h3 class="title is-4 mb-2">Enterprise</h3>
+                <div class="price-wrapper">
+                  <span class="price is-size-3">Custom</span>
+                </div>
+                <p class="subtitle is-6 has-text-grey">For large organizations</p>
+              </div>
+              <div class="pricing-content">
+                <ul class="feature-list">
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>Unlimited users</li>
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>Unlimited storage</li>
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>All Business features</li>
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>Custom branding</li>
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>Custom features</li>
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>On-premises deployment</li>
+                  <li><iconify-icon inline class="iconify has-text-success mr-2" icon="fa-solid:check-circle"></iconify-icon>Dedicated support</li>
+                </ul>
+              </div>
+              <div class="pricing-footer mt-5">
+                <a href="mailto:info@securewing.io" class="button is-success is-fullwidth">Contact Sales</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
-
+<!-- 
   <section class="section section-light-grey is-medium">
     <div class="container">
       <div class="title-wrapper has-text-centered">
@@ -422,38 +474,5 @@ const title = 'Home'
         </div>
       </div>
     </div>
-  </section>
-
-  <div id="auth-modal" class="modal">
-    <div class="modal-background modal-dismiss"></div>
-    <div class="modal-content">
-      <div class="flex-card auth-card">
-        <div class="tabs-wrapper">
-          <div class="tabs">
-            <ul>
-              <li class="is-active" data-tab="login-tab"><a>Login</a></li>
-              <li data-tab="register-tab"><a>Register</a></li>
-            </ul>
-          </div>
-          <div id="login-tab" class="tab-content is-active">
-            <div class="field">
-              <label>Username</label>
-              <div class="control">
-                <input type="text" class="input is-medium" placeholder="Enter username" />
-              </div>
-            </div>
-            <div class="field">
-              <label>Password</label>
-              <div class="control">
-                <input type="password" class="input is-medium" placeholder="Enter password" />
-              </div>
-            </div>
-
-            <a class="button is-fullwidth secondary-btn is-rounded raised">Log in</a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <button class="modal-close is-large modal-dismiss" aria-label="close"></button>
-  </div>
+  </section> -->
 </Layout>

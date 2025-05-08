@@ -52,7 +52,7 @@ h6 {
 
   .subtitle {
     &.is-muted {
-      color: $muted-grey;
+      color: $subtle-black;
     }
   }
 
@@ -73,12 +73,13 @@ h6 {
 
   .title,
   .subtitle {
+    color: $black;
     font-family: $font-heading;
   }
 
   .subtitle {
     &.is-muted {
-      color: $muted-grey;
+      color: $subtle-black;
     }
   }
 }
@@ -171,7 +172,6 @@ h6 {
     box-shadow: $light-shadow;
     margin: 8px;
     padding: 20px;
-    height: 420px;
 
     .plan-name {
       font-family: $font;
@@ -194,7 +194,7 @@ h6 {
       color: $blue-grey;
 
       &:before {
-        content: "$";
+        content: "€";
         position: relative;
         top: -12px;
         left: 0;
@@ -223,4 +223,8 @@ h6 {
       min-height: 46px;
     }
   }
+}
+
+.has-radius {
+  border-radius: 12px;
 }

@@ -5,7 +5,7 @@
         <img src="/img/logo/fresh-alt.svg" alt="" width="112" height="28" />
       </a>
 
-      <a @click="openSidebar()" class="navbar-item is-hidden-desktop is-hidden-tablet">
+      <!-- <a @click="openSidebar()" class="navbar-item is-hidden-desktop is-hidden-tablet">
         <div
           id="menu-icon-wrapper"
           class="menu-icon-wrapper"
@@ -22,7 +22,7 @@
           </svg>
           <button id="menu-icon-trigger" class="menu-icon-trigger"></button>
         </div>
-      </a>
+      </a> -->
 
       <div class="navbar-burger" @click="openMobileMenu()">
         <span class="menu-toggle">
@@ -43,7 +43,7 @@
           'is-active': mobileOpen,
           '': !mobileOpen
       }`>
-      <div class="navbar-start">
+      <!-- <div class="navbar-start">
         <a @click="openSidebar()" class="navbar-item is-hidden-mobile">
           <div
             id="menu-icon-wrapper"
@@ -62,13 +62,13 @@
             <button id="menu-icon-trigger" class="menu-icon-trigger"></button>
           </div>
         </a>
-      </div>
+      </div> -->
 
       <div class="navbar-end">
-        <a href="#" class="navbar-item is-secondary"> Features</a>
-        <a href="#" class="navbar-item is-secondary"> Pricing</a>
-        <a href="#" class="navbar-item is-secondary modal-trigger" data-modal="auth-modal"> Log in </a>
-        <a class="navbar-item">
+        <a href="/technical-details" class="navbar-item is-secondary"> Technical Details </a>
+        <a href="#pricing" class="navbar-item is-secondary"> Pricing</a>
+        <a href="https://app.securewing.io/login" class="navbar-item is-secondary"> Log in </a>
+        <a class="navbar-item" href="https://app.securewing.io/signup">
           <span class="button signup-button secondary-btn raised"> Sign up </span>
         </a>
       </div>

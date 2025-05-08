@@ -20,3 +20,11 @@ Main SCSS file / Fresh
 @import 'components/testimonials';
 @import 'utilities/utils';
 @import 'layout/responsive';
+
+body {
+    color: $black;
+}
+
+li {
+    margin: 10px 0;
+}
