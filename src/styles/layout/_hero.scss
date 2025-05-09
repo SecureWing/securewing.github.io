@@ -3,6 +3,8 @@ Hero styles
 ========================================================================== */
 
 .hero {
+  min-height: 600px !important;
+
   &.is-grey {
     background-color: $section-grey;
   }

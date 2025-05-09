@@ -1,0 +1,167 @@
+---
+// FileEncryptionFlow.astro
+// Visual, step-by-step flow for File Sending & Encryption
+---
+
+<style>
+.file-flow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  position: relative;
+  margin: 2.5rem 0 2rem 0;
+}
+.file-flow-step {
+  display: flex;
+  align-items: flex-start;
+  background: #fcfcfd;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(44,62,80,0.10);
+  border: 1.5px solid #e5e7eb;
+  padding: 2rem 2rem 2rem 3.5rem;
+  position: relative;
+  min-height: 110px;
+  transition: box-shadow 0.18s, border-color 0.18s;
+}
+.file-flow-step:hover {
+  box-shadow: 0 8px 32px rgba(44,62,80,0.14);
+  border-color: #b9c1d6;
+  z-index: 2;
+}
+.file-flow-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 38px;
+  top: 64px;
+  width: 3px;
+  height: calc(100% - 64px);
+  background: linear-gradient(to bottom, #d1e3fa 40%, #e5e7eb 100%);
+  border-radius: 2px;
+  z-index: 0;
+  opacity: 0.7;
+  animation: flowline 2.5s linear infinite alternate;
+}
+@keyframes flowline {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 16px; }
+}
+.file-flow-marker {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e5eaf4 60%, #c9d8f4 100%);
+  color: #3e4c65;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-right: 1.8rem;
+  position: absolute;
+  left: -27px;
+  top: 18px;
+  z-index: 1;
+  box-shadow: 0 2px 8px rgba(44,62,80,0.06);
+  border: 2.5px solid #fff;
+  transition: background 0.18s;
+}
+.file-flow-step:hover .file-flow-marker {
+  background: linear-gradient(135deg, #d0e1ff 60%, #a3b8e8 100%);
+}
+.file-flow-icon {
+  margin-right: 1.2rem;
+  margin-top: 0.2rem;
+  font-size: 2.1rem;
+  color: #6b7c93;
+  min-width: 2.1rem;
+}
+.file-flow-content {
+  margin-left: 3.2rem;
+  flex: 1;
+}
+.file-flow-title {
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #283c5a;
+  margin-bottom: 0.18rem;
+  letter-spacing: 0.01em;
+}
+.file-flow-desc {
+  font-size: 1.04rem;
+  color: #4a5568;
+  margin-bottom: 0.15rem;
+  line-height: 1.6;
+}
+.file-flow-badge {
+  display: inline-block;
+  background: #f4f6fa;
+  color: #4666a5;
+  border-radius: 6px;
+  padding: 0.18em 0.7em;
+  font-size: 0.93em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid #e5eaf4;
+}
+@media (max-width: 600px) {
+  .file-flow-step { flex-direction: column; padding-left: 1.5rem; padding-right: 1.2rem; }
+  .file-flow-marker { left: -10px; top: 12px; }
+  .file-flow-content { margin-left: 1.8rem; }
+}
+</style>
+
+<div style="margin-bottom:1.5rem;">
+  <h2 style="font-size:1.45rem;font-weight:800;color:#22304e;margin-bottom:0.5em;letter-spacing:0.01em;">File Sending & Encryption Flow</h2>
+  <p style="color:#5a6272;font-size:1.06rem;max-width:650px;margin-bottom:0.5em;">A secure, zero-knowledge process that ensures files are never accessible to the server in decrypted form. Only the intended recipient can decrypt using their keys.</p>
+</div>
+<div class="file-flow-steps">
+  <div class="file-flow-step">
+    <div class="file-flow-marker">1</div>
+    <span class="file-flow-icon"><iconify-icon icon="mdi:file-upload-outline" width="32" height="32"></iconify-icon></span>
+    <div class="file-flow-content">
+      <div class="file-flow-title">File Selection</div>
+      <div class="file-flow-desc">User selects a file for upload. A unique symmetric key (or organization key) is chosen.</div>
+      <span class="file-flow-badge">Client-side Only</span>
+    </div>
+  </div>
+  <div class="file-flow-step">
+    <div class="file-flow-marker">2</div>
+    <span class="file-flow-icon"><iconify-icon icon="mdi:lock-check-outline" width="32" height="32"></iconify-icon></span>
+    <div class="file-flow-content">
+      <div class="file-flow-title">Encryption in Browser</div>
+      <div class="file-flow-desc">File is encrypted using AES-GCM with a random IV, all in the browser.</div>
+      <span class="file-flow-badge">AES-256-GCM</span>
+    </div>
+  </div>
+  <div class="file-flow-step">
+    <div class="file-flow-marker">3</div>
+    <span class="file-flow-icon"><iconify-icon icon="mdi:cloud-upload-outline" width="32" height="32"></iconify-icon></span>
+    <div class="file-flow-content">
+      <div class="file-flow-title">Upload Encrypted File</div>
+      <div class="file-flow-desc">The encrypted file is uploaded to the server. The decryption key is <strong>never</strong> sent to the server.</div>
+      <span class="file-flow-badge">Zero-Knowledge</span>
+    </div>
+  </div>
+  <div class="file-flow-step">
+    <div class="file-flow-marker">4</div>
+    <span class="file-flow-icon"><iconify-icon icon="mdi:link-variant" width="32" height="32"></iconify-icon></span>
+    <div class="file-flow-content">
+      <div class="file-flow-title">Generate Secure Link</div>
+      <div class="file-flow-desc">A secure link is generated, with the decryption key in the URL fragment for the recipient.</div>
+      <span class="file-flow-badge">End-to-End</span>
+    </div>
+  </div>
+  <div class="file-flow-step">
+    <div class="file-flow-marker">5</div>
+    <span class="file-flow-icon"><iconify-icon icon="mdi:lock-open-variant-outline" width="32" height="32"></iconify-icon></span>
+    <div class="file-flow-content">
+      <div class="file-flow-title">Recipient Decrypts File</div>
+      <div class="file-flow-desc">Recipient accesses the link, retrieves the encrypted file, and decrypts it locally using the key from the fragment or their org access.</div>
+      <span class="file-flow-badge">Local Decryption</span>
+    </div>
+  </div>
+</div>
+<div class="is-flex mt-5" style="align-items:center;">
+  <iconify-icon icon="mdi:file-lock-outline" width="30" height="30" style="color:#4666a5;margin-right:0.7em;"></iconify-icon>
+  <span style="font-size:1.04rem;color:#4a5568;font-weight:500;">Files are never accessible to the server in decrypted form</span>
+</div>

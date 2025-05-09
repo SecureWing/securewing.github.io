@@ -1,0 +1,60 @@
+---
+// FlowSelector.astro
+// Professional selector for different technical flows
+export let selected;
+export let options = [
+  { key: 'locker-send', label: 'Send Locker', icon: 'mdi:folder-lock' },
+  { key: 'locker-request', label: 'Request Locker', icon: 'mdi:folder-key' },
+  { key: 'workspace', label: 'Workspace', icon: 'mdi:domain' },
+];
+---
+
+<style>
+.flow-selector {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.flow-selector-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.65em 1.3em;
+  border-radius: 10px;
+  background: #f5f7fa;
+  border: 1.5px solid #e5eaf4;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #4666a5;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(44,62,80,0.03);
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+.flow-selector-btn.selected, .flow-selector-btn:hover {
+  background: linear-gradient(90deg,#e5eaf4 60%,#f4f8ff 100%);
+  border-color: #b9c1d6;
+  color: #22304e;
+}
+.flow-selector-btn .iconify-icon {
+  font-size: 1.3em;
+}
+</style>
+
+<div class="flow-selector" role="tablist">
+  {options.map(flow => (
+    <button
+      class={['flow-selector-btn', selected === flow.key ? 'selected' : ''].join(' ')}
+      aria-selected={selected === flow.key}
+      aria-controls={`flow-panel-${flow.key}`}
+      onclick={() => dispatchEvent(new CustomEvent('change', { detail: flow.key, bubbles: true }))}
+      role="tab"
+      id={`flow-tab-${flow.key}`}
+      type="button"
+    >
+      <iconify-icon icon={flow.icon} width="24" height="24"></iconify-icon>
+      <span>{flow.label}</span>
+    </button>
+  ))}
+</div>

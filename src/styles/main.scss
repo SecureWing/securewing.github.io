@@ -18,6 +18,7 @@ Main SCSS file / Fresh
 @import 'components/cards';
 @import 'components/forms';
 @import 'components/testimonials';
+@import 'components/lockerflow';
 @import 'utilities/utils';
 @import 'layout/responsive';
 
@@ -27,4 +28,8 @@ body {
 
 li {
     margin: 10px 0;
+}
+
+.how-it-works-box {
+    min-height: 174px;
 }

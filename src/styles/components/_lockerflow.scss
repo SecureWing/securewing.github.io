@@ -1,0 +1,101 @@
+// _lockerflow.scss
+// Styles for LockerFlow, LockerRequestFlow, and WorkspaceFlow components
+
+.locker-flow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2.8rem;
+  position: relative;
+  margin: 2.5rem 0 2rem 0;
+}
+.locker-flow-step {
+  display: flex;
+  align-items: flex-start;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(44,62,80,0.08);
+  border: none;
+  padding: 2rem 2rem 2rem 4.5rem;
+  position: relative;
+  min-height: 110px;
+  transition: box-shadow 0.18s;
+  margin-bottom: 0;
+
+  &:not(:last-child) {
+    margin-bottom: 0.5rem;
+  }
+  &:hover {
+    box-shadow: 0 8px 32px rgba(44,62,80,0.13);
+    z-index: 2;
+  }
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 38px;
+    top: 54px;
+    width: 3px;
+    height: calc(100% - 54px);
+    background: #e3e8ee;
+    border-radius: 2px;
+    z-index: 0;
+  }
+}
+.locker-flow-marker {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #f3f6fa;
+  color: #3a4a6a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  font-weight: 700;
+  margin-right: 1.7rem;
+  position: absolute;
+  left: -28px;
+  top: 18px;
+  z-index: 1;
+  border: 2.5px solid #fff;
+  box-shadow: 0 2px 8px rgba(44,62,80,0.04);
+}
+.locker-flow-icon {
+  margin-right: 1.2rem;
+  margin-top: 0.2rem;
+  font-size: 2.15rem;
+  color: #6b7c93;
+  min-width: 2.15rem;
+}
+.locker-flow-content {
+  margin-left: 3.2rem;
+  flex: 1;
+}
+.locker-flow-title {
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: #25324b;
+  margin-bottom: 0.18rem;
+  letter-spacing: 0.01em;
+}
+.locker-flow-desc {
+  font-size: 1.03rem;
+  color: #4a5568;
+  margin-bottom: 0.13rem;
+  line-height: 1.6;
+}
+.locker-flow-badge {
+  display: inline-block;
+  background: #f4f6fa;
+  color: #4666a5;
+  border-radius: 6px;
+  padding: 0.13em 0.7em;
+  font-size: 0.93em;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border: 1px solid #e5eaf4;
+}
+@media (max-width: 700px) {
+  .locker-flow-step { flex-direction: column; padding-left: 1.5rem; padding-right: 1.2rem; }
+  .locker-flow-marker { left: -10px; top: 12px; }
+  .locker-flow-content { margin-left: 1.5rem; }
+}

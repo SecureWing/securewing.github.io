@@ -1,0 +1,36 @@
+---
+// TechnicalFlowShowcase.astro
+// Parent component for flow selector and dynamic flow rendering
+import FlowSelector from './FlowSelector.astro';
+import LockerFlow from './LockerFlow.astro';
+import LockerRequestFlow from './LockerRequestFlow.astro';
+import WorkspaceFlow from './WorkspaceFlow.astro';
+
+let selected = 'locker-send';
+
+function setSelected(key) {
+  selected = key;
+}
+---
+
+<style>
+.flow-panel {
+  margin-top: 0.5rem;
+}
+</style>
+
+<!-- <FlowSelector
+  selected={selected}
+  options={[
+    { key: 'locker-send', label: 'Send Locker', icon: 'mdi:folder-lock' },
+    { key: 'locker-request', label: 'Request Locker', icon: 'mdi:folder-key' },
+    { key: 'workspace', label: 'Workspace', icon: 'mdi:domain' },
+  ]}
+  on:change={(e) => setSelected(e.detail)}
+/> -->
+
+<div class="flow-panel" id={`flow-panel-${selected}`} role="tabpanel" aria-labelledby={`flow-tab-${selected}`}>  
+  {selected === 'locker-send' && <LockerFlow />}
+  {selected === 'locker-request' && <LockerRequestFlow />}
+  {selected === 'workspace' && <WorkspaceFlow />}
+</div>

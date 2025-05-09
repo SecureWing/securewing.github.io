@@ -1,0 +1,103 @@
+---
+// LockerRequestFlow.astro
+// Visual flow for requesting files/text from external parties
+---
+
+<div class="card mb-6" style="box-shadow: 0 2px 16px rgba(44,62,80,0.08); border-radius: 14px;">
+  <div class="card-content">
+    <div class="media mb-4">
+      <div class="media-left">
+        <iconify-icon icon="mdi:folder-key" width="40" height="40" class="has-text-link"></iconify-icon>
+      </div>
+      <div class="media-content">
+        <h2 class="title is-5 has-text-link mb-1">Request Locker Flow</h2>
+        <p class="subtitle is-6 has-text-grey mt-1">How to securely request files or secrets from external parties</p>
+      </div>
+    </div>
+    <div class="content">
+      <div class="locker-flow-steps">
+        <div class="locker-flow-step">
+          <div class="locker-flow-marker">1</div>
+          <span class="locker-flow-icon"><iconify-icon icon="mdi:folder-key" width="32" height="32"></iconify-icon></span>
+          <div class="locker-flow-content">
+            <div class="locker-flow-title">Request a Locker</div>
+            <div class="locker-flow-desc">User requests a locker from an external party for secure file or text submission. Locker can be configured with access controls and expiration.</div>
+          </div>
+        </div>
+        <div class="locker-flow-step">
+          <div class="locker-flow-marker">2</div>
+          <span class="locker-flow-icon"><iconify-icon icon="mdi:file-upload-outline" width="32" height="32"></iconify-icon></span>
+          <div class="locker-flow-content">
+            <div class="locker-flow-title">External Party Uploads</div>
+            <div class="locker-flow-desc">External party uploads files or enters sensitive text. Encryption happens in the browser before upload.</div>
+            <span class="locker-flow-badge">End-to-End Encrypted</span>
+          </div>
+        </div>
+        <div class="locker-flow-step">
+          <div class="locker-flow-marker">3</div>
+          <span class="locker-flow-icon"><iconify-icon icon="mdi:link-variant" width="32" height="32"></iconify-icon></span>
+          <div class="locker-flow-content">
+            <div class="locker-flow-title">Receive Notification</div>
+            <div class="locker-flow-desc">You are notified when the files or text are submitted. The key is never sent to the server and is included in the URL fragment.</div>
+            <span class="locker-flow-badge">Zero-Knowledge</span>
+          </div>
+        </div>
+        <div class="locker-flow-step">
+          <div class="locker-flow-marker">4</div>
+          <span class="locker-flow-icon"><iconify-icon icon="mdi:account-arrow-right-outline" width="32" height="32"></iconify-icon></span>
+          <div class="locker-flow-content">
+            <div class="locker-flow-title">Retrieve & Decrypt</div>
+            <div class="locker-flow-desc">You access the locker, retrieve the encrypted submission, and decrypt it locally in your browser.</div>
+            <span class="locker-flow-badge">Local Decryption</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="is-flex mt-5" style="align-items:center;">
+  <iconify-icon icon="mdi:shield-lock-outline" width="30" height="30" style="color:#4666a5;margin-right:0.7em;"></iconify-icon>
+  <span style="font-size:1.04rem;color:#4a5568;font-weight:500;">Only you can decrypt the contents. Server never sees the raw key.</span>
+</div>
+<div class="locker-flow-steps">
+  <div class="file-flow-step">
+    <div class="file-flow-marker">1</div>
+    <span class="file-flow-icon"><iconify-icon icon="mdi:folder-key" width="32" height="32"></iconify-icon></span>
+    <div class="file-flow-content">
+      <div class="file-flow-title">Create a Request Locker</div>
+      <div class="file-flow-desc">User creates a locker designed to collect files or sensitive text from an external party securely. Configurable with expiration, restrictions, and more.</div>
+      <span class="file-flow-badge">Request Mode</span>
+    </div>
+  </div>
+  <div class="file-flow-step">
+    <div class="file-flow-marker">2</div>
+    <span class="file-flow-icon"><iconify-icon icon="mdi:link-variant" width="32" height="32"></iconify-icon></span>
+    <div class="file-flow-content">
+      <div class="file-flow-title">Share Secure Submission Link</div>
+      <div class="file-flow-desc">A secure link is generated and sent to the external party. The link allows them to submit files or text directly to the locker.</div>
+      <span class="file-flow-badge">Zero-Knowledge</span>
+    </div>
+  </div>
+  <div class="file-flow-step">
+    <div class="file-flow-marker">3</div>
+    <span class="file-flow-icon"><iconify-icon icon="mdi:file-upload-outline" width="32" height="32"></iconify-icon></span>
+    <div class="file-flow-content">
+      <div class="file-flow-title">External Party Uploads Files/Text</div>
+      <div class="file-flow-desc">The external party uploads files or enters text, which is encrypted in their browser before being sent.</div>
+      <span class="file-flow-badge">End-to-End Encrypted</span>
+    </div>
+  </div>
+  <div class="file-flow-step">
+    <div class="file-flow-marker">4</div>
+    <span class="file-flow-icon"><iconify-icon icon="mdi:account-arrow-left-outline" width="32" height="32"></iconify-icon></span>
+    <div class="file-flow-content">
+      <div class="file-flow-title">You Retrieve and Decrypt</div>
+      <div class="file-flow-desc">You access the locker, download the encrypted submission, and decrypt it locally using your key.</div>
+      <span class="file-flow-badge">Local Decryption</span>
+    </div>
+  </div>
+</div>
+<div class="is-flex mt-5" style="align-items:center;">
+  <iconify-icon icon="mdi:shield-lock-outline" width="30" height="30" style="color:#4666a5;margin-right:0.7em;"></iconify-icon>
+  <span style="font-size:1.04rem;color:#4a5568;font-weight:500;">Only you can decrypt the submission. Server never sees the raw key.</span>
+</div>

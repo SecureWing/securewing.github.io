@@ -1,0 +1,48 @@
+---
+// WorkspaceFlow.astro
+// Visual flow for internal organization workspaces
+---
+---
+
+<div class="locker-flow-steps">
+  <div class="locker-flow-step">
+    <div class="locker-flow-marker">1</div>
+    <span class="locker-flow-icon"><iconify-icon icon="mdi:domain" width="32" height="32"></iconify-icon></span>
+    <div class="locker-flow-content">
+      <div class="locker-flow-title">Workspace Creation</div>
+      <div class="locker-flow-desc">Admins or users create a workspace for their organization to store and manage files internally.</div>
+      <span class="locker-flow-badge">Organization-Scoped</span>
+    </div>
+  </div>
+  <div class="locker-flow-step">
+    <div class="locker-flow-marker">2</div>
+    <span class="locker-flow-icon"><iconify-icon icon="mdi:folder-multiple-outline" width="32" height="32"></iconify-icon></span>
+    <div class="locker-flow-content">
+      <div class="locker-flow-title">Store & Organize Files</div>
+      <div class="locker-flow-desc">Users upload, organize, and manage files or text within the workspace. All data is encrypted client-side using the organization key.</div>
+      <span class="locker-flow-badge">Encrypted Storage</span>
+    </div>
+  </div>
+  <div class="locker-flow-step">
+    <div class="locker-flow-marker">3</div>
+    <span class="locker-flow-icon"><iconify-icon icon="mdi:account-group-outline" width="32" height="32"></iconify-icon></span>
+    <div class="locker-flow-content">
+      <div class="locker-flow-title">Share & Collaborate</div>
+      <div class="locker-flow-desc">Files and resources can be shared with other workspace members. Access is managed by the organization’s permissions and key distribution.</div>
+      <span class="locker-flow-badge">Internal Sharing</span>
+    </div>
+  </div>
+  <div class="locker-flow-step">
+    <div class="locker-flow-marker">4</div>
+    <span class="locker-flow-icon"><iconify-icon icon="mdi:lock-check-outline" width="32" height="32"></iconify-icon></span>
+    <div class="locker-flow-content">
+      <div class="locker-flow-title">Access & Decrypt</div>
+      <div class="locker-flow-desc">Only authorized users with the correct organization key can decrypt and access files. All decryption happens locally in the browser.</div>
+      <span class="locker-flow-badge">Zero-Knowledge</span>
+    </div>
+  </div>
+</div>
+<div class="is-flex mt-5" style="align-items:center;">
+  <iconify-icon icon="mdi:shield-lock-outline" width="30" height="30" style="color:#4666a5;margin-right:0.7em;"></iconify-icon>
+  <span style="font-size:1.04rem;color:#4a5568;font-weight:500;">Files are always encrypted and only accessible to authorized workspace members.</span>
+</div>
