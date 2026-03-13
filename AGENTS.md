@@ -66,7 +66,7 @@ Build output is static; no server-side rendering in this repo.
 
 ## CI/CD
 
-- **Deploy** (`.github/workflows/deploy.yml`): On push to `main` (excluding docs-only paths), build Docker image, push to Docker Hub, then SSH + SCP to host and run `docker compose up -d`.
+- **Deploy** (`.github/workflows/deploy.yml`): On push to `main` (excluding docs-only paths), build with Astro and deploy to **GitHub Pages** via the official `withastro/action` and `actions/deploy-pages`. Enable in repo Settings → Pages → Source: “GitHub Actions”.
 - **Release / standard-version**: Handled by other workflows; versioning is separate from deploy.
 
 ## Do’s and don’ts for agents
@@ -75,7 +75,7 @@ Build output is static; no server-side rendering in this repo.
 - **Do** use existing flow components (`FlowSelector`, `LockerFlow`, `LockerRequestFlow`, `WorkspaceFlow`, `FileEncryptionFlow`, `TechnicalFlowShowcase`) when adding or changing flow UX.
 - **Don’t** add a backend or API in this repo; this is the static landing site only.
 - **Don’t** remove or rename the Alpine store or main entry (`src/js/main.js`) without updating every consumer.
-- **Don’t** change deploy workflow secrets or host paths; only adjust workflow logic if the user requests it.
+- **Don’t** change the deploy workflow’s GitHub Pages source or environment without good reason.
 
 ## Files to read first when changing behavior
 
