@@ -6,7 +6,9 @@
   flex-direction: column;
   gap: 2.8rem;
   position: relative;
-  margin: 2.5rem 0 2rem 0;
+  margin: 2.5rem auto 2.25rem auto;
+  max-width: 980px;
+  padding: 0 1rem;
 }
 .locker-flow-step {
   display: flex;
@@ -14,19 +16,23 @@
   background: #fff;
   border-radius: 16px;
   box-shadow: 0 4px 24px rgba(44,62,80,0.08);
-  border: none;
+  border: 1px solid #eef2f7;
   padding: 2rem 2rem 2rem 4.5rem;
   position: relative;
   min-height: 110px;
-  transition: box-shadow 0.18s;
+  transition: box-shadow 0.18s, transform 0.18s ease;
   margin-bottom: 0;
 
   &:not(:last-child) {
     margin-bottom: 0.5rem;
   }
   &:hover {
-    box-shadow: 0 8px 32px rgba(44,62,80,0.13);
+    box-shadow: 0 10px 34px rgba(44,62,80,0.14);
+    transform: translateY(-1px);
     z-index: 2;
+  }
+  &:focus-within {
+    box-shadow: 0 0 0 3px rgba(91, 135, 255, 0.15), 0 10px 34px rgba(44,62,80,0.12);
   }
   &:not(:last-child)::after {
     content: '';
@@ -35,7 +41,7 @@
     top: 54px;
     width: 3px;
     height: calc(100% - 54px);
-    background: #e3e8ee;
+    background: linear-gradient(180deg, #e9eef5 0%, #e3e8ee 60%, #e9eef5 100%);
     border-radius: 2px;
     z-index: 0;
   }
@@ -44,8 +50,8 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #f3f6fa;
-  color: #3a4a6a;
+  background: linear-gradient(135deg, #e9f0ff 0%, #f5f8ff 100%);
+  color: #1f2b4d;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -57,45 +63,72 @@
   top: 18px;
   z-index: 1;
   border: 2.5px solid #fff;
-  box-shadow: 0 2px 8px rgba(44,62,80,0.04);
+  box-shadow: 0 2px 10px rgba(44,62,80,0.06);
 }
 .locker-flow-icon {
   margin-right: 1.2rem;
   margin-top: 0.2rem;
   font-size: 2.15rem;
-  color: #6b7c93;
+  color: #3f5aa9;
   min-width: 2.15rem;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f1f5ff 0%, #f8faff 100%);
+  box-shadow: inset 0 0 0 1px #e7edff;
 }
 .locker-flow-content {
   margin-left: 3.2rem;
   flex: 1;
 }
 .locker-flow-title {
-  font-size: 1.16rem;
+  font-size: 1.22rem;
   font-weight: 700;
-  color: #25324b;
+  color: #233055;
   margin-bottom: 0.18rem;
   letter-spacing: 0.01em;
 }
 .locker-flow-desc {
-  font-size: 1.03rem;
-  color: #4a5568;
+  font-size: 1.04rem;
+  color: #46536b;
   margin-bottom: 0.13rem;
   line-height: 1.6;
+  
+  a { color: #3f5aa9; text-decoration: underline; text-underline-offset: 2px; }
+  code {
+    background: #f7f9fc;
+    border: 1px solid #e8eef7;
+    color: #1f2b4d;
+    padding: 0.15em 0.4em;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.92em;
+  }
 }
 .locker-flow-badge {
   display: inline-block;
-  background: #f4f6fa;
-  color: #4666a5;
-  border-radius: 6px;
-  padding: 0.13em 0.7em;
+  background: linear-gradient(180deg, #f4f7ff 0%, #f1f5ff 100%);
+  color: #3a57a3;
+  border-radius: 8px;
+  padding: 0.18em 0.7em;
   font-size: 0.93em;
   font-weight: 600;
   letter-spacing: 0.01em;
-  border: 1px solid #e5eaf4;
+  border: 1px solid #e3eaff;
 }
+/* Colored accent for each step */
+.locker-flow-step:nth-child(1) .locker-flow-marker { background: linear-gradient(135deg, #e4f1ff 0%, #cfe3ff 100%); color: #1f2b4d; }
+.locker-flow-step:nth-child(2) .locker-flow-marker { background: linear-gradient(135deg, #e9fff7 0%, #d3faea 100%); color: #1d3b2f; }
+.locker-flow-step:nth-child(3) .locker-flow-marker { background: linear-gradient(135deg, #fff4e5 0%, #ffe7cc 100%); color: #4b341f; }
+.locker-flow-step:nth-child(4) .locker-flow-marker { background: linear-gradient(135deg, #f7ecff 0%, #ead8ff 100%); color: #34214b; }
+
 @media (max-width: 700px) {
   .locker-flow-step { flex-direction: column; padding-left: 1.5rem; padding-right: 1.2rem; }
   .locker-flow-marker { left: -10px; top: 12px; }
   .locker-flow-content { margin-left: 1.5rem; }
+  .locker-flow-icon { width: 40px; height: 40px; font-size: 1.9rem; }
 }
+

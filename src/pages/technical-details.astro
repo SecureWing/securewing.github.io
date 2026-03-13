@@ -56,7 +56,7 @@ const title = 'Technical Details'
                 </div>
                 <div class="column is-6">
                   <strong>Usage</strong>
-                  <p class="is-size-7 mb-3">Each "locker" is encrypted using a unique symmetric key, which is encrypted using the organization key. Users decrypt shared resources only if they have access to the organization key.</p>
+                  <p class="is-size-7 mb-3">Each "locker" is encrypted using a unique symmetric key, which is encrypted using the organization key. Organization users decrypt shared resources only if they have access to the organization key.</p>
                 </div>
                 <div class="column is-6">
                   <strong>Rotation</strong>
@@ -65,7 +65,7 @@ const title = 'Technical Details'
               </div>
               <div class="is-flex mt-4">
                 <iconify-icon icon="mdi:shield-key" width="24" height="24" class="has-text-link mr-2"></iconify-icon>
-                <span class="is-size-7 has-text-grey mt-1">Zero-knowledge: Server never sees the raw key</span>
+                <span class="is-size-7 has-text-grey mt-1">Zero-knowledge: Server never sees the key in plaintext</span>
               </div>
             </div>
           </div>
@@ -80,12 +80,12 @@ const title = 'Technical Details'
               <div class="media">
                 <div class="media-left">
                   <span class="is-flex is-align-items-center" style="height: 100%;">
-                    <a href="https://github.com/SecureWing/frontend" target="_blank" rel="noopener noreferrer"><iconify-icon icon="fa6-brands:github" width="42" height="42"></iconify-icon></a>
+                    <a href="https://github.com/SecureWing/securewing" target="_blank" rel="noopener noreferrer"><iconify-icon icon="fa6-brands:github" width="42" height="42"></iconify-icon></a>
                   </span>
                 </div>
                 <div class="media-content is-flex is-align-items-center mt-3">
                   <p>
-                    SecureWing's end-to-end zero-knowledge implementation is publicly auditable thanks to its <a href="https://github.com/SecureWing/frontend" target="_blank" rel="noopener noreferrer">open-source frontend codebase</a>.
+                    SecureWing's end-to-end zero-knowledge implementation is publicly auditable thanks to its <a href="https://github.com/SecureWing/securewing" target="_blank" rel="noopener noreferrer">open-source frontend codebase</a>.
                     All encryption/decryption operations are performed using the native Web Crypto API.
                   </p>
                 </div>

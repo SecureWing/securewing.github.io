@@ -1,24 +1,11 @@
-![Screenshot](https://media.cssninja.io/products/fresh/product.png "Fresh")
+# SecureWing Landing Page
 
-# 👋 Fresh
-> Fresh is a free landing page starter built by [cssninjaStudio](https://cssninja.io).
+This repository is the **landing page** for [SecureWing](https://github.com/SecureWing/securewing) — “Secure Data Sharing, Simplified.” It’s a static site that explains the product (lockers, request flows, workspace) and links to the main SecureWing project.
+Hosted on Github Pages
 
-[![cssninja-discord](https://img.shields.io/discord/785473098069311510?label=join%20us%20on%20discord&color=6944EC)](https://go.cssninja.io/discord)
+## Usage
 
-## ✌️ preview
-
-Check out the live demo by clicking [here](https://fresh.cssninja.io). 
-Fresh is built with [Astro](https://astro.build), [Bulma](https://bulma.io) and [Alpine JS](https://github.com/alpinejs/alpine).
-
-## 👍 Features
-
-* Astro v4.x
-* Bulma 0.9.x
-* Alpine v3.x
-
-## 👌 Usage
-
-1. Install Depedencies
+1. Install Dependencies
 
 ```sh
 pnpm i
@@ -36,20 +23,7 @@ pnpm dev
 pnpm build
 ```
 
-## 🍔 Issues
+## Credits
 
-If you've found an issue or a bug, you can report it in the issues section of this repository. Please try to follow these simple guidelines to report your issue:
+- based on template https://github.com/cssninjaStudio/fresh/
 
-* Issue definition
-* Expected behaviour
-* Actual behaviour
-* steps to reproduce
-* Already tried fixes (if relevant)
-
-## 🎉 More
-
-Find more premium website and app templates on [Css Ninja](https://cssninja.io/).
-
-## 🚀 About Us
-
-Css Ninja is a web design studio. We build handcrafted and polished templates that will give some hype to your startup or to your next project.
